@@ -3,115 +3,439 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#050008">
-  <title>Neon Love Heart 💖</title>
+  <meta name="theme-color" content="#ef1e66">
+  <title>For YOU 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;600;700&display=swap" rel="stylesheet">
   <style>
-    :root { color-scheme: dark; }
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; }
+    html, body {
+      margin: 0;
+      min-height: 100%;
+    }
     body {
       min-height: 100svh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
       overflow: hidden;
-      background: radial-gradient(ellipse at center, #19000d 0%, #080008 48%, #020103 100%);
+      background: radial-gradient(circle at 50% 30%, #ff3b7f 0%, #ef1e66 55%, #d61257 100%);
+      font-family: "Prompt", system-ui, -apple-system, "Segoe UI", sans-serif;
       color: #fff;
-      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
     }
-    canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
-    .overlay {
-      position: fixed; inset: 0; display: flex; flex-direction: column;
-      align-items: center; justify-content: flex-start; gap: .45rem;
-      padding: max(22px, env(safe-area-inset-top)) 16px 20px;
-      pointer-events: none; text-align: center;
-    }
-    h1 {
-      margin: 0; font-size: clamp(1.1rem, 4.3vw, 1.8rem); font-weight: 800;
-      letter-spacing: .04em; color: #fff1f8;
-      text-shadow: 0 0 8px #ff2c83, 0 0 22px #ff006a;
-    }
-    p { margin: 0; color: #ffc1dc; font-size: clamp(.75rem, 2.7vw, .95rem); opacity: .88; }
-    .hint {
-      position: fixed; bottom: max(14px, env(safe-area-inset-bottom)); left: 0; right: 0;
-      text-align: center; color: #ff9fc8; font-size: .76rem; opacity: .7;
+
+    canvas#fx {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       pointer-events: none;
+      z-index: 2;
     }
-    @media (prefers-reduced-motion: reduce) { .hint::after { content: " • แอนิเมชันเคลื่อนไหวช้า"; } }
+
+    .card {
+      position: relative;
+      z-index: 1;
+      width: min(92vw, 350px);
+      padding: 34px 24px 30px;
+      border-radius: 28px;
+      background: linear-gradient(180deg, rgba(255, 86, 143, 0.96) 0%, rgba(242, 48, 113, 0.96) 100%);
+      box-shadow:
+        0 22px 50px rgba(120, 0, 42, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.28);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 18px;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .card.shake {
+      animation: card-shake 0.36s ease;
+    }
+
+    @keyframes card-shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-7px) rotate(-1deg); }
+      50% { transform: translateX(7px) rotate(1deg); }
+      75% { transform: translateX(-4px); }
+    }
+
+    .sticker {
+      width: 132px;
+      height: 132px;
+      border-radius: 22px;
+      background: #f8b8d0;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 8px 20px rgba(145, 10, 58, 0.18);
+      overflow: hidden;
+      animation: floaty 3s ease-in-out infinite;
+    }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .sticker svg {
+      width: 124px;
+      height: 124px;
+      display: block;
+    }
+
+    .question {
+      margin: 0;
+      font-size: clamp(1.18rem, 4.5vw, 1.38rem);
+      font-weight: 700;
+      line-height: 1.45;
+      color: #fff6fa;
+      text-shadow: 0 2px 10px rgba(130, 0, 45, 0.25);
+    }
+
+    .subtext {
+      margin: -8px 0 0;
+      min-height: 1.4em;
+      font-size: 0.92rem;
+      font-weight: 400;
+      color: #ffdce9;
+      opacity: 0.95;
+    }
+
+    .actions {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      margin-top: 4px;
+    }
+
+    button.pill {
+      border: 0;
+      border-radius: 999px;
+      font-family: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition:
+        transform 0.18s ease,
+        background-color 0.2s ease,
+        box-shadow 0.2s ease,
+        padding 0.25s ease,
+        font-size 0.25s ease,
+        opacity 0.2s ease;
+    }
+
+    button.pill:active {
+      transform: scale(0.96);
+    }
+
+    .btn-yes {
+      min-width: 185px;
+      padding: 13px 28px;
+      font-size: 1.05rem;
+      background: #ffe9f2;
+      color: #b5124c;
+      box-shadow: 0 8px 20px rgba(130, 0, 45, 0.22);
+    }
+
+    .btn-yes:hover {
+      background: #ffffff;
+      transform: translateY(-2px);
+      box-shadow: 0 12px 24px rgba(130, 0, 45, 0.28);
+    }
+
+    .btn-no {
+      min-width: 150px;
+      padding: 11px 24px;
+      font-size: 0.95rem;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffe6f0;
+      border: 1px solid rgba(255, 255, 255, 0.2) !important;
+    }
+
+    .btn-no:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .btn-replay {
+      margin-top: 6px;
+      padding: 9px 20px;
+      font-size: 0.85rem;
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+    }
+
+    .btn-replay:hover {
+      background: rgba(255, 255, 255, 0.3);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .heart-pop {
+      animation: pop-in 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes pop-in {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
   </style>
 </head>
 <body>
-  <canvas id="heart" aria-label="หัวใจนีออนเคลื่อนไหว"></canvas>
-  <div class="overlay">
-    <h1>NEON LOVE HEART</h1>
-    <p>made with love 💗</p>
-  </div>
-  <div class="hint">ส่งความรักผ่านหัวใจนีออน ✨</div>
-<script>
-(() => {
-  const canvas = document.getElementById('heart');
-  const ctx = canvas.getContext('2d');
-  const phrase = 'ซีน';
-  const colors = ['#ff0055', '#ff1744', '#ff3d91', '#ff66aa', '#fff0f7'];
-  let w = 0, h = 0, dpr = 1, points = [], stars = [], start = performance.now();
+  <canvas id="fx"></canvas>
 
-  function heart(t) {
-    return { x: 16 * Math.pow(Math.sin(t), 3),
-      y: 13 * Math.cos(t) - 5 * Math.cos(2*t) - 2 * Math.cos(3*t) - Math.cos(4*t) };
-  }
-  function resize() {
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
-    w = window.innerWidth; h = window.innerHeight;
-    canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const scale = Math.min(w, h) * (Math.min(w, h) < 500 ? 0.018 : 0.021);
-    points = [];
-    const count = w < 500 ? 155 : 245;
-    for (let i = 0; i < count; i++) {
-      const t = i / count * Math.PI * 2;
-      const p = heart(t);
-      const s = scale * (0.82 + Math.random() * 0.27);
-      points.push({ x: p.x * s, y: -p.y * s, text: phrase,
-        color: colors[Math.floor(Math.random() * colors.length)],
-        size: (w < 500 ? 9 : 11) + Math.random() * (w < 500 ? 5 : 7),
-        phase: Math.random() * Math.PI * 2 });
-    }
-    stars = Array.from({length: Math.min(90, Math.floor(w*h/10000))}, () => ({
-      x: Math.random()*w, y: Math.random()*h, r: Math.random()*1.4+.25,
-      a: Math.random()*.45+.12, phase: Math.random()*Math.PI*2
-    }));
-  }
-  function draw(now) {
-    ctx.clearRect(0, 0, w, h);
-    const time = (now - start) / 1000;
-    for (const star of stars) {
-      ctx.beginPath(); ctx.arc(star.x, star.y, star.r, 0, Math.PI*2);
-      ctx.fillStyle = `rgba(255,180,220,${star.a*(.55+.45*Math.sin(time*1.4+star.phase))})`;
-      ctx.fill();
-    }
-    const pulse = 1 + Math.sin(time*2.3)*0.035;
-    ctx.save();
-    ctx.translate(w/2, h/2 + Math.min(h*.04, 24));
-    ctx.scale(pulse, pulse);
-    for (let i = 0; i < points.length; i++) {
-      const p = points[i];
-      const shimmer = .68 + .32 * Math.sin(time*2.1 + p.phase);
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.font = `800 ${p.size}px system-ui, sans-serif`;
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.globalAlpha = shimmer;
-      ctx.shadowColor = p.color; ctx.shadowBlur = 8 + 8*shimmer;
-      ctx.fillStyle = p.color;
-      ctx.fillText(p.text, 0, 0);
-      ctx.shadowBlur = 18;
-      ctx.fillText(p.text, 0, 0);
-      ctx.restore();
-    }
-    ctx.restore();
-    requestAnimationFrame(draw);
-  }
-  window.addEventListener('resize', resize, {passive:true});
-  resize();
-  requestAnimationFrame(draw);
-})();
-</script>
+  <main class="card" id="card">
+    <div class="sticker" id="sticker" aria-hidden="true">
+      <!-- Cute chibi cat with hearts -->
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cat body -->
+        <path d="M22 120C22 92 24 68 30 56L26 38C25 34 29 31 33 34L45 43C50 41 56 40 62 41L74 34C78 31 82 35 81 39L77 56C83 68 85 92 85 120H22Z" fill="#FFFDF9" stroke="#4D2432" stroke-width="3.2" stroke-linejoin="round"/>
+        <!-- Orange patches -->
+        <path d="M28 45L26 38C25 34 29 31 33 34L44 42C37 44 32 47 28 45Z" fill="#F2AE66" stroke="#4D2432" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M79 46L81 39C82 35 78 31 74 34L63 42C70 44 75 47 79 46Z" fill="#F2AE66" stroke="#4D2432" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M23 120C23 95 25 74 30 62C37 64 42 75 40 92C38 104 37 113 38 120H23Z" fill="#F2AE66"/>
+        <!-- Whiskers -->
+        <path d="M24 66L15 64M24 72L15 74" stroke="#4D2432" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- Eyes -->
+        <g id="eyes-normal">
+          <ellipse cx="44" cy="61" rx="4.2" ry="3.2" fill="#3D1C28"/>
+          <ellipse cx="64" cy="61" rx="4.2" ry="3.2" fill="#3D1C28"/>
+          <circle cx="42.6" cy="59.8" r="1.2" fill="#FFFFFF"/>
+          <circle cx="62.6" cy="59.8" r="1.2" fill="#FFFFFF"/>
+        </g>
+        <g id="eyes-happy" class="hidden">
+          <path d="M39 62C41 58 46 58 48 62" stroke="#3D1C28" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 62C62 58 67 58 69 62" stroke="#3D1C28" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <!-- Cheeks -->
+        <ellipse cx="36" cy="67" rx="4.5" ry="2.6" fill="#FF8FB1" opacity="0.75"/>
+        <ellipse cx="72" cy="67" rx="4.5" ry="2.6" fill="#FF8FB1" opacity="0.75"/>
+        <!-- Mouth -->
+        <path id="mouth-normal" d="M51 64C52 67 54 67 55 64C56 67 58 67 59 64" stroke="#3D1C28" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        <path id="mouth-happy" class="hidden" d="M50 64C52 70 58 70 60 64Z" fill="#FF6B93" stroke="#3D1C28" stroke-width="2.2" stroke-linejoin="round"/>
+        <!-- Paws -->
+        <path d="M29 88C23 82 21 75 26 72C30 70 35 76 37 83" fill="#FFFDF9" stroke="#4D2432" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M77 88C83 82 85 75 80 72C76 70 71 76 69 83" fill="#FFFDF9" stroke="#4D2432" stroke-width="2.8" stroke-linecap="round"/>
+        <!-- Floating Hearts -->
+        <path d="M44 26C44 22.5 40 20 37 22.5C34 20 30 22.5 30 26C30 31.5 37 36 37 36C37 36 44 31.5 44 26Z" fill="#FF2A6D" stroke="#4D2432" stroke-width="2.6" stroke-linejoin="round"/>
+        <path d="M104 26C104 20 97 16 92 20.5C87 16 80 20 80 26C80 35 92 43 92 43C92 43 104 35 104 26Z" fill="#FF2A6D" stroke="#4D2432" stroke-width="2.8" stroke-linejoin="round"/>
+        <path d="M106 66C106 61.5 101 58.5 97 62C93 58.5 88 61.5 88 66C88 73 97 79 97 79C97 79 106 73 106 66Z" fill="#FF2A6D" stroke="#4D2432" stroke-width="2.6" stroke-linejoin="round"/>
+      </svg>
+    </div>
+
+    <h1 class="question" id="questionText">ถ้าพร้อมแล้ว มาเป็นแฟนกันมั้ย 🥺</h1>
+    <p class="subtext" id="subtext"></p>
+
+    <div class="actions" id="actions">
+      <button type="button" class="pill btn-yes" id="yesBtn">ใช่ 🤍</button>
+      <button type="button" class="pill btn-no" id="noBtn">ไม่</button>
+    </div>
+
+    <button type="button" class="pill btn-replay hidden" id="replayBtn">ถามใหม่อีกครั้ง 💗</button>
+  </main>
+
+  <script>
+    (() => {
+      const card = document.getElementById('card');
+      const questionText = document.getElementById('questionText');
+      const subtext = document.getElementById('subtext');
+      const yesBtn = document.getElementById('yesBtn');
+      const noBtn = document.getElementById('noBtn');
+      const replayBtn = document.getElementById('replayBtn');
+      const eyesNormal = document.getElementById('eyes-normal');
+      const eyesHappy = document.getElementById('eyes-happy');
+      const mouthNormal = document.getElementById('mouth-normal');
+      const mouthHappy = document.getElementById('mouth-happy');
+
+      const pleadMessages = [
+        'แน่ใจหรอ... ลองคิดดูอีกทีนะ 🥺',
+        'ตอบ ใช่ เถอะนะ เค้ารออยู่ 💗',
+        'อย่าใจร้ายเลยนะ กด ใช่ น้า 😭',
+        'ไม่มีทางเลือกอื่นแล้ว นอกจาก ใช่ 💖'
+      ];
+
+      let noCount = 0;
+      let accepted = false;
+
+      function updateYesSize() {
+        const padY = 13 + noCount * 4;
+        const padX = 28 + noCount * 8;
+        const fontSize = 1.05 + noCount * 0.14;
+        yesBtn.style.padding = `${padY}px ${padX}px`;
+        yesBtn.style.fontSize = `${fontSize}rem`;
+      }
+
+      function triggerShake() {
+        card.classList.remove('shake');
+        void card.offsetWidth;
+        card.classList.add('shake');
+      }
+
+      function acceptLove() {
+        if (accepted) return;
+        accepted = true;
+        questionText.textContent = 'เย้! เค้าจะรอวันที่พร้อมนะ 💖';
+        subtext.textContent = 'ขอบคุณที่ตอบตกลงนะ อยากอยู่ด้วยกันไปนานๆ เลย 🥰';
+        yesBtn.classList.add('hidden');
+        noBtn.classList.add('hidden');
+        replayBtn.classList.remove('hidden');
+
+        eyesNormal.classList.add('hidden');
+        eyesHappy.classList.remove('hidden');
+        mouthNormal.classList.add('hidden');
+        mouthHappy.classList.remove('hidden');
+
+        card.classList.remove('heart-pop');
+        void card.offsetWidth;
+        card.classList.add('heart-pop');
+
+        burstHearts();
+      }
+
+      noBtn.addEventListener('click', () => {
+        if (noCount >= 4) {
+          acceptLove();
+          return;
+        }
+        noCount += 1;
+        triggerShake();
+        subtext.textContent = pleadMessages[Math.min(noCount - 1, pleadMessages.length - 1)];
+        yesBtn.textContent = noCount >= 2 ? 'ใช่ 💖' : 'ใช่ 🤍';
+        updateYesSize();
+
+        if (noCount >= 4) {
+          // Turn the "ไม่" button into "ใช่" so only "ใช่" remains until clicked
+          noBtn.textContent = 'ใช่ 💖';
+          noBtn.classList.remove('btn-no');
+          noBtn.classList.add('btn-yes');
+          noBtn.style.minWidth = '185px';
+        } else {
+          const shrink = Math.max(0.78, 1 - noCount * 0.06);
+          noBtn.style.fontSize = `${0.95 * shrink}rem`;
+        }
+      });
+
+      yesBtn.addEventListener('click', acceptLove);
+
+      replayBtn.addEventListener('click', () => {
+        accepted = false;
+        noCount = 0;
+        questionText.textContent = 'ถ้าพร้อมแล้ว มาเป็นแฟนกันมั้ย 🥺';
+        subtext.textContent = '';
+
+        yesBtn.textContent = 'ใช่ 🤍';
+        yesBtn.style.padding = '';
+        yesBtn.style.fontSize = '';
+        yesBtn.classList.remove('hidden');
+
+        noBtn.textContent = 'ไม่';
+        noBtn.className = 'pill btn-no';
+        noBtn.style.minWidth = '';
+        noBtn.style.fontSize = '';
+        noBtn.classList.remove('hidden');
+
+        replayBtn.classList.add('hidden');
+        eyesNormal.classList.remove('hidden');
+        eyesHappy.classList.add('hidden');
+        mouthNormal.classList.remove('hidden');
+        mouthHappy.classList.add('hidden');
+      });
+
+      // Floating hearts & celebration particles
+      const canvas = document.getElementById('fx');
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0, dpr = 1;
+      const particles = [];
+
+      function resize() {
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = window.innerWidth;
+        h = window.innerHeight;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      }
+
+      function spawnHeart(x, y, burst = false) {
+        const colors = ['#fff0f6', '#ffd1e3', '#ff9ec4', '#ff4d8d'];
+        const angle = burst ? Math.random() * Math.PI * 2 : -Math.PI / 2 + (Math.random() - 0.5) * 0.6;
+        const speed = burst ? 2.5 + Math.random() * 5.5 : 0.6 + Math.random() * 1.1;
+        particles.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - (burst ? 1.5 : 0),
+          size: burst ? 10 + Math.random() * 14 : 8 + Math.random() * 8,
+          alpha: burst ? 1 : 0.35 + Math.random() * 0.3,
+          decay: burst ? 0.012 + Math.random() * 0.01 : 0.002,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: (Math.random() - 0.5) * 0.5,
+          vrot: (Math.random() - 0.5) * 0.04,
+          gravity: burst ? 0.08 : -0.005
+        });
+      }
+
+      function burstHearts() {
+        const cx = w / 2;
+        const cy = h / 2;
+        for (let i = 0; i < 65; i++) {
+          spawnHeart(cx, cy, true);
+        }
+      }
+
+      function drawHeart(x, y, size, rot, color, alpha) {
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(rot);
+        ctx.globalAlpha = Math.max(0, alpha);
+        ctx.fillStyle = color;
+        ctx.beginPath();
+        const s = size * 0.5;
+        ctx.moveTo(0, s * 0.4);
+        ctx.bezierCurveTo(s * 0.5, -s * 0.4, s * 1.4, s * 0.3, 0, s * 1.3);
+        ctx.bezierCurveTo(-s * 1.4, s * 0.3, -s * 0.5, -s * 0.4, 0, s * 0.4);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      let frame = 0;
+      function tick() {
+        ctx.clearRect(0, 0, w, h);
+        frame++;
+        if (frame % 28 === 0) {
+          spawnHeart(Math.random() * w, h + 16, false);
+        }
+        if (accepted && frame % 10 === 0) {
+          spawnHeart(Math.random() * w, h + 16, false);
+        }
+
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += p.gravity;
+          p.rot += p.vrot;
+          p.alpha -= p.decay;
+          if (p.alpha <= 0 || p.y < -40 || p.y > h + 60) {
+            particles.splice(i, 1);
+            continue;
+          }
+          drawHeart(p.x, p.y, p.size, p.rot, p.color, p.alpha);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      window.addEventListener('resize', resize, { passive: true });
+      resize();
+      tick();
+    })();
+  </script>
 </body>
 </html>
